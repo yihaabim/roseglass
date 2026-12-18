@@ -9,8 +9,8 @@ import { drawHand, handSlots, cardAtPoint } from '../ui/hand-fan.js';
 import { drawChapelPanel, drawRivalPanel, drawRuleBanner, drawIntentPanel, drawCounterWheel, drawComboList, drawYouPanel, drawButton } from '../ui/hud-panels.js';
 import { font, fitText, panel } from '../ui/text-style.js';
 import { roundRect } from '../art/glass-paint.js';
-import { SUITS } from '../rules/suits-counter-wheel.js';
-import { litPetals } from '../rules/sunbeam-scores-lit-panes.js';
+import { SUITS, BEATS } from '../rules/suits-counter-wheel.js';
+import { litPetals, scoreWindowUnderSun } from '../rules/sunbeam-scores-lit-panes.js';
 import { playPane, endPlayerTurn, scoreRound, previewThrow, nextLitPetals, WIN_LIGHT } from '../rules/duel-state.js';
 import { combosForSet } from '../rules/lead-came-combos.js';
 import { planIntent, playCommitted, glyph } from '../ai/rival-intent.js';
@@ -25,8 +25,8 @@ import { popText, stepTexts, drawTexts } from '../fx/float-text.js';
 import { makeShake, kick, applyShake } from '../fx/shake.js';
 import { chimeSet, crashShatter, bellSun, tickDeal } from '../audio/glass-chimes.js';
 
-const WHEEL = { x: 1112, y: 140, w: 156, h: 168 };
-const COMBOS = { x: 1112, y: 318, w: 156, h: 238 };
+const WHEEL = { x: 1112, y: 136, w: 156, h: 200 };
+const COMBOS = { x: 1112, y: 344, w: 156, h: 238 };
 
 export class TableScreen {
   constructor(app, state, opts = {}) {
@@ -284,7 +284,13 @@ export class TableScreen {
     drawSunbeams(ctx, LAYOUT.sun, [LAYOUT.you, LAYOUT.rival], lit, this.time + this.beamPulse * 3);
     this.drawWindowLabels(ctx);
     drawRuleBanner(ctx);
-    drawChapelPanel(ctx, s, this.duelIndex, `Sun on ${litPetals(s.sunAt).map((i) => ROMAN[i]).join('·')} → next ${nextLitPetals(s).map((i) => ROMAN[i]).join('·')}`);
+    drawChapelPanel(ctx, s, this.duelIndex, {
+      lit: litPetals(s.sunAt).map((i) => ROMAN[i]).join('·'),
+      next: nextLitPetals(s).map((i) => ROMAN[i]).join('·'),
+      you: scoreWindowUnderSun(you.window, s.sunAt, you.mods).total,
+      her: scoreWindowUnderSun(rival.window, s.sunAt, rival.mods).total,
+      rival: s.chapel.rival.name.split(' ').pop(),
+    });
     drawRivalPanel(ctx, s, this.mood);
     this.drawBubble(ctx);
     drawIntentPanel(ctx, s, this.time);
@@ -320,6 +326,8 @@ export class TableScreen {
     }
     // a pane that would shatter her intended thrower's target? mark panes that beat what she aims at
     if (it && it.steps.length) {
+      const leans = it.steps[0].card.suit;
+      for (const c of hand) if (!tags[c.id] && BEATS[c.suit] === leans) tags[c.id] = `COUNTERS ${SUITS[leans].glyph}`;
       for (const c of hand) if (!tags[c.id] && c.special) tags[c.id] = 'SPECIAL';
     }
     return tags;

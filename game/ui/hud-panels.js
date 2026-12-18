@@ -17,8 +17,18 @@ export function drawChapelPanel(ctx, state, duelIndex = 1, sunText = '') {
   panel(ctx, p.x, p.y, p.w, p.h);
   ctx.textBaseline = 'alphabetic';
   fitText(ctx, state.chapel.chapelName.toUpperCase(), p.x + 16, p.y + 29, p.w - 32, 21, 900, '#4a2e10');
-  fitText(ctx, `Chapel ${duelIndex} of 5  ·  Round ${state.round}  ·  ${sunText}`, p.x + 16, p.y + 53, p.w - 32, 14.5, 700, '#7a5a30');
-  chip(ctx, `${state.chapel.rule.name}: ${state.chapel.rule.text}`, p.x + 14, p.y + 77, 12, state.chapel.backdrop.accent, '#fff', 'left');
+  fitText(ctx, `Chapel ${duelIndex} of 5  ·  Round ${state.round}  ·  first to ${WIN_LIGHT} Light wins`, p.x + 16, p.y + 53, p.w - 32, 14.5, 700, '#7a5a30');
+  // the sun forecast: what the beam will pay each window at the end of this round, and where it goes next
+  const sun = typeof sunText === 'object' && sunText ? sunText : null;
+  if (sun) {
+    roundRect(ctx, p.x + 12, p.y + 63, p.w - 24, 26, 8);
+    ctx.fillStyle = 'rgba(255,207,58,0.28)';
+    ctx.fill();
+    fitText(ctx, `☀ Sun on ${sun.lit}: you +${sun.you} · ${sun.rival} +${sun.her}   → next ${sun.next}`, p.x + 22, p.y + 82, p.w - 44, 15, 900, '#6a3a00');
+  } else {
+    fitText(ctx, String(sunText), p.x + 16, p.y + 82, p.w - 32, 14.5, 700, '#7a5a30');
+  }
+  chip(ctx, `${state.chapel.rule.name}: ${state.chapel.rule.text}`, p.x + 14, p.y + 105, 12, state.chapel.backdrop.accent, '#fff', 'left');
 }
 
 export function drawRivalPanel(ctx, state, mood = 'calm') {
@@ -88,6 +98,16 @@ export function drawIntentPanel(ctx, state, time = 0) {
     drawSuitFlat(ctx, s.card.suit, p.x + 22, y - 6, 9);
     fitText(ctx, s.text, p.x + 38, y, p.w - 50, 17, 800, '#3a2210');
   });
+  // the answer to her plan, straight off the counter wheel: the suit that beats the suit she leans on
+  const leans = it.steps[0].card.suit;
+  const answer = SUIT_ORDER.find((q) => BEATS[q] === leans);
+  if (answer) {
+    const yy = p.y + 54 + it.steps.length * 27 + 2;
+    roundRect(ctx, p.x + 8, yy - 18, p.w - 16, 26, 7);
+    ctx.fillStyle = 'rgba(31,99,214,0.14)';
+    ctx.fill();
+    fitText(ctx, `COUNTER WITH ${SUITS[answer].name.toUpperCase()} ${SUITS[answer].glyph}  +2`, p.x + 16, yy, p.w - 32, 15, 900, SUITS[answer].deep);
+  }
   if (it.read) {
     roundRect(ctx, p.x + 8, p.y + p.h - 50, p.w - 16, 42, 8);
     ctx.fillStyle = '#a3242f';
@@ -142,7 +162,13 @@ export function drawCounterWheel(ctx, rect) {
   panel(ctx, x, y, w, h);
   ctx.textBaseline = 'alphabetic';
   fitText(ctx, 'COUNTER WHEEL', x + 12, y + 22, w - 24, 13, 900, '#4a2e10');
-  const cx = x + w / 2, cy = y + h / 2 + 16, r = 46;
+  const cx = x + w / 2, cy = y + 92, r = 46;
+  if (h >= 190) {
+    ctx.textAlign = 'center';
+    fitText(ctx, 'SHATTER: throw ≥ pane +2', cx, y + h - 26, w - 16, 12.5, 900, '#a3242f', 'center');
+    fitText(ctx, '+3 more if leaded · else chip −1', cx, y + h - 10, w - 16, 11, 700, '#7a5a30', 'center');
+    ctx.textAlign = 'left';
+  }
   const pos = { ruby: -Math.PI / 2, verdant: 0, amber: Math.PI / 2, cobalt: Math.PI };
   // arrows: attacker -> the suit it beats
   ctx.strokeStyle = '#8a6a3a';
