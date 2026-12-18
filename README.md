@@ -1,8 +1,8 @@
 # Roseglass — a stained-glass card duel
 
 [![best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/c/best-card-game-20261218-0000)
-[![rank](https://make.fun/badge/best-card-game-20261218-0000/OWNER_LOGIN/REPO_NAME/rank.svg)](https://make.fun/c/best-card-game-20261218-0000)
-[![reward](https://make.fun/badge/best-card-game-20261218-0000/OWNER_LOGIN/REPO_NAME/reward.svg)](https://make.fun/c/best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/yihaabim/roseglass/rank.svg)](https://make.fun/c/best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/yihaabim/roseglass/reward.svg)](https://make.fun/c/best-card-game-20261218-0000)
 
 **One rule: set a pane to catch the sun, or throw it to shatter theirs.**
 
