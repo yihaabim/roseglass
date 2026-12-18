@@ -35,7 +35,7 @@ export function drawTexts(ctx, list) {
     }
     outlinedText(ctx, t.text, 0, 0, t.size, t.color, t.stroke);
     if (t.sub) {
-      const ss = Math.max(14, t.size * 0.46);
+      const ss = Math.max(17, t.size * 0.46);
       ctx.font = font(ss, 800);
       const sw = ctx.measureText(t.sub).width + 22;
       roundRect(ctx, -sw / 2, t.size * 0.82 - ss * 0.8, sw, ss * 1.6, ss * 0.8);

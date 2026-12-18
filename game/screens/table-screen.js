@@ -26,7 +26,7 @@ import { makeShake, kick, applyShake } from '../fx/shake.js';
 import { chimeSet, crashShatter, bellSun, tickDeal } from '../audio/glass-chimes.js';
 
 const WHEEL = { x: 1112, y: 140, w: 156, h: 168 };
-const COMBOS = { x: 1112, y: 318, w: 156, h: 162 };
+const COMBOS = { x: 1112, y: 318, w: 156, h: 238 };
 
 export class TableScreen {
   constructor(app, state, opts = {}) {
@@ -332,9 +332,9 @@ export class TableScreen {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const tag = (x, yy, text, bg) => {
-      ctx.font = font(14, 900);
-      const w = ctx.measureText(text).width + 26;
-      roundRect(ctx, x - w / 2, yy - 13, w, 26, 13);
+      ctx.font = font(16, 900);
+      const w = ctx.measureText(text).width + 28;
+      roundRect(ctx, x - w / 2, yy - 15, w, 30, 15);
       ctx.fillStyle = bg;
       ctx.fill();
       ctx.fillStyle = '#fff';
@@ -412,11 +412,11 @@ export class TableScreen {
         text = `SET ${card.value}${glyph(card.suit)} in ${ROMAN[pt.i]}${combos.length ? ' → ' + combos.map((c) => `${c.name} +${c.light}`).join(', ') : ''}${nextLitPetals(s).includes(pt.i) ? ' · lit next round' : ''}`;
       }
     }
-    const x = 640, y = 560;
+    const x = 640, y = 558;
     ctx.save();
-    ctx.font = font(15, 800);
-    const w = Math.min(620, ctx.measureText(text).width + 30);
-    roundRect(ctx, x - w / 2, y - 15, w, 30, 15);
+    ctx.font = font(18, 900);
+    const w = Math.min(660, ctx.measureText(text).width + 32);
+    roundRect(ctx, x - w / 2, y - 17, w, 34, 17);
     ctx.fillStyle = good ? 'rgba(40,90,30,0.92)' : 'rgba(110,40,20,0.92)';
     ctx.fill();
     ctx.fillStyle = '#fff';

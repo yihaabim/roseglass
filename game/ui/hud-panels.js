@@ -59,7 +59,7 @@ export function drawRivalPanel(ctx, state, mood = 'calm') {
 export function drawRuleBanner(ctx) {
   const { x, y } = LAYOUT.rule;
   ctx.save();
-  const w = 376, h = 60;
+  const w = 392, h = 70;
   roundRect(ctx, x - w / 2, y - h / 2, w, h, 16);
   ctx.fillStyle = 'rgba(60,36,12,0.86)';
   ctx.fill();
@@ -68,10 +68,10 @@ export function drawRuleBanner(ctx) {
   ctx.stroke();
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = font(19, 800);
+  ctx.font = font(22, 900);
   ctx.fillStyle = '#ffe9a8';
-  ctx.fillText('Set a pane to catch the sun —', x, y - 12, w - 24);
-  ctx.fillText('or throw it to shatter theirs.', x, y + 13, w - 24);
+  ctx.fillText('Set a pane to catch the sun —', x, y - 14, w - 24);
+  ctx.fillText('or throw it to shatter theirs.', x, y + 15, w - 24);
   ctx.restore();
 }
 
@@ -82,17 +82,18 @@ export function drawIntentPanel(ctx, state, time = 0) {
   const p = LAYOUT.intent;
   panel(ctx, p.x, p.y, p.w, p.h, { top: 'rgba(255,240,236,0.97)', bottom: 'rgba(250,222,214,0.97)', edge: '#c0392b' });
   ctx.textBaseline = 'alphabetic';
-  fitText(ctx, `${state.chapel.rival.name.split(' ').pop().toUpperCase()} INTENDS`, p.x + 14, p.y + 24, p.w - 28, 15, 900, '#a3242f');
+  fitText(ctx, `${state.chapel.rival.name.split(' ').pop().toUpperCase()} INTENDS`, p.x + 14, p.y + 26, p.w - 28, 18, 900, '#a3242f');
   it.steps.forEach((s, k) => {
-    const y = p.y + 50 + k * 24;
-    drawSuitFlat(ctx, s.card.suit, p.x + 22, y - 5, 8);
-    fitText(ctx, s.text, p.x + 36, y, p.w - 50, 14, 700, '#3a2210');
+    const y = p.y + 54 + k * 27;
+    drawSuitFlat(ctx, s.card.suit, p.x + 22, y - 6, 9);
+    fitText(ctx, s.text, p.x + 38, y, p.w - 50, 17, 800, '#3a2210');
   });
   if (it.read) {
-    roundRect(ctx, p.x + 8, p.y + p.h - 32, p.w - 16, 24, 8);
-    ctx.fillStyle = 'rgba(163,36,47,0.12)';
+    roundRect(ctx, p.x + 8, p.y + p.h - 50, p.w - 16, 42, 8);
+    ctx.fillStyle = '#a3242f';
     ctx.fill();
-    fitText(ctx, `READS YOU: ${it.read.text}`, p.x + 16, p.y + p.h - 15, p.w - 32, 12, 800, '#7a1420');
+    fitText(ctx, 'READS YOU', p.x + 16, p.y + p.h - 33, p.w - 32, 12.5, 900, '#ffd6cc');
+    fitText(ctx, it.read.text, p.x + 16, p.y + p.h - 15, p.w - 32, 14, 800, '#fff');
   }
   // arrows to targeted panes
   const you = LAYOUT.you;
@@ -177,7 +178,7 @@ export function drawComboList(ctx, rect, flash = null) {
   const { x, y, w, h } = rect;
   panel(ctx, x, y, w, h);
   ctx.textBaseline = 'alphabetic';
-  fitText(ctx, 'COMBOS', x + 12, y + 22, w - 24, 13, 900, '#4a2e10');
+  fitText(ctx, 'COMBOS', x + 12, y + 24, w - 24, 15, 900, '#4a2e10');
   const rows = [
     ['LEAD CAME', '+1', 'same suit side by side'],
     ['TWIN PANES', '+2', 'same value side by side'],
@@ -186,10 +187,11 @@ export function drawComboList(ctx, rect, flash = null) {
     ['CATHEDRAL', '+6', 'all 8 glazed'],
   ];
   rows.forEach(([n, v, d], k) => {
-    const yy = y + 44 + k * 21;
-    if (flash === n) { roundRect(ctx, x + 6, yy - 14, w - 12, 20, 6); ctx.fillStyle = 'rgba(255,207,58,0.55)'; ctx.fill(); }
-    fitText(ctx, n, x + 12, yy, 88, 11.5, 900, '#3a2210');
-    fitText(ctx, v, x + w - 12, yy, 30, 12, 900, '#b8670a', 'right');
+    const yy = y + 48 + k * 40;
+    if (flash === n) { roundRect(ctx, x + 6, yy - 17, w - 12, 38, 6); ctx.fillStyle = 'rgba(255,207,58,0.55)'; ctx.fill(); }
+    fitText(ctx, n, x + 12, yy, 100, 14, 900, '#3a2210');
+    fitText(ctx, v, x + w - 12, yy, 34, 15, 900, '#b8670a', 'right');
+    fitText(ctx, d, x + 12, yy + 16, w - 24, 11.5, 700, '#7a5a30');
   });
 }
 
