@@ -1,15 +1,15 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Roseglass hand-in (Node 22, standard library only). The game is game/: a stained-glass card duel,
+// plain static files and ES modules a desktop browser loads offline, painted on one canvas with no
+// image assets, no library and no network request. Set a pane into your rose window to catch the
+// sun, or throw it to shatter your rival's, across the five chapels of Vellmere.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// This program copies game/ and the four screenshots (1-table, 2-title, 3-victory, 4-defeat; the
+// first by name is the cover) to the output directory and writes dossier.json with the vendored
+// make.fun library. The screenshots are staged by the game itself: game/index.html?shot=<name>&seed=<n>
+// (the scenes and seeds are listed in shots.json) renders the same frame every time.
+//
+// Play it locally: `node serve.ts`, then open http://localhost:8080.
+// Build the hand-in outside the grader's container (MAKEFUN_OUTPUT_DIR stands in for /output):
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
